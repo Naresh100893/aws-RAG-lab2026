@@ -1,0 +1,44 @@
+# Kubernetes Pod Pending Runbook
+
+## Problem
+
+A Kubernetes Pod is in Pending state.
+
+## Meaning
+
+Pending means Kubernetes accepted the Pod, but it could not schedule it on a node.
+
+## Common Reasons
+
+1. Insufficient CPU or memory available on worker nodes.
+2. PersistentVolumeClaim is not bound.
+3. Node selector does not match any available node.
+4. Taints exist on nodes, but the Pod does not have matching tolerations.
+5. Image pull secret or service account configuration may be missing.
+
+## Troubleshooting Commands
+
+Check Pod status:
+
+kubectl get pods -n <namespace>
+
+Describe the Pod:
+
+kubectl describe pod <pod-name> -n <namespace>
+
+Check node capacity:
+
+kubectl describe nodes
+
+Check PVC status:
+
+kubectl get pvc -n <namespace>
+
+Check events:
+
+kubectl get events -n <namespace> --sort-by=.metadata.creationTimestamp
+
+## Basic Fix
+
+Review the events from kubectl describe pod.
+Most Pending issues are related to resources, PVC binding, node selector, or taints and tolerations.
